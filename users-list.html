@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Users List</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        table {
+            margin: auto;
+            width: 60%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #1a73e8;
+            color: white;
+        }
+
+        button {
+            padding: 5px 10px;
+            background: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Saved Users</h2>
+<input type="text" id="search" placeholder="Search user..." onkeyup="loadUsers()" 
+style="padding:10px; width:300px; margin-bottom:20px;">
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="userTable"></tbody>
+</table>
+
+<script>
+function loadUsers() {
+    let users = JSON.parse(localStorage.getItem("users") || "[]");
+    let table = document.getElementById("userTable");
+
+    table.innerHTML = "";
+
+    users.forEach((user, index) => {
+        table.innerHTML += `
+            <tr>
+                <td>${user.name}</td>
+                <td>${user.email}</td>
+                <td><button onclick="deleteUser(${index})">Delete</button></td>
+            </tr>
+        `;
+    });
+}
+
+function deleteUser(index) {
+    let users = JSON.parse(localStorage.getItem("users") || "[]");
+    users.splice(index, 1);
+    localStorage.setItem("users", JSON.stringify(users));
+    loadUsers();
+}
+
+loadUsers();
+</script>
+
+</body>
+</html>
